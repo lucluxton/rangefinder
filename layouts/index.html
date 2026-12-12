@@ -1,39 +1,43 @@
 {{ define "main" }}
-
-<section class="hero">
-  <h1>{{ .Site.Params.description }}</h1>
-  <div class="hero-meta">
-    {{ .Site.Params.tagline }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $sets := where (where site.RegularPages "Section" "portfolios") "Params.featured" true }}
+<section class="hero shell">
+  <div class="intro">
+    <div class="label">A personal journal</div>
+    <h1>Photography<br>&amp; <em>field notes.</em></h1>
+    <p>I’m Luc. This is where I share my street and travel photography, along with notes on technology, sales, and what I’m learning.</p>
+    {{ if $posts }}<a class="action underline" href="#latest">Explore the journal {{ partial "icon.html" "down" }}</a>{{ end }}
   </div>
-</section>
-
-<section class="gallery-grid">
-  {{ range first 3 (where .Site.RegularPages "Section" "posts") }}
-  <a href="{{ .RelPermalink }}" class="photo-entry">
-    <div class="img-container">
-      {{ with .Params.cover_image }}
-      <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
-      {{ end }}
+  {{ range first 1 $sets }}
+  {{ $set := . }}
+  {{ with .Params.gallery }}
+  <div class="reel portfolio-gallery" aria-label="Featured photographs" role="group">
+    {{ range $i, $frame := . }}
+    <figure class="slide" {{ if $i }}hidden{{ end }}>
+      {{ partial "frame.html" (dict "asset" .asset "alt" .alt "caption" .caption "sizes" "(max-width: 820px) 94vw, 54vw" "loading" (cond (eq $i 0) "eager" "lazy") "priority" (cond (eq $i 0) "high" "auto")) }}
+      <figcaption><a href="{{ $set.RelPermalink }}#frame-{{ add $i 1 }}">{{ .caption | default .alt }}</a></figcaption>
+    </figure>
+    {{ end }}
+    <div class="reel-controls" hidden>
+      <span class="count" aria-live="polite"><b>01</b> / {{ printf "%02d" (len .) }}</span>
+      <button aria-label="Previous photograph">{{ partial "icon.html" "left" }}</button>
+      <button aria-label="Next photograph">{{ partial "icon.html" "right" }}</button>
     </div>
-    <div class="entry-details">
-      <div>
-        <h2 class="entry-title">{{ .Title }}</h2>
-        <p class="entry-excerpt">{{ .Params.excerpt }}</p>
-      </div>
-      {{ with .Params.exif }}
-      <div class="technical-data">
-        <span class="focal-length">{{ .focal_length }}</span>
-        <span>{{ .aperture }}</span>
-        <span>{{ .shutter_speed }}</span>
-      </div>
-      {{ end }}
-    </div>
-  </a>
+  </div>
+  {{ end }}
   {{ end }}
 </section>
-
-<div class="view-all">
-  <a href="/posts/" class="view-all-link">View all entries &rarr;</a>
-</div>
-
+{{ if $posts }}
+<section class="latest shell" id="latest">
+  <div class="heading"><h2>Latest entries</h2><a class="action" href="/posts/">All entries {{ partial "icon.html" "right" }}</a></div>
+  <div class="stories">{{ range first 3 $posts.ByDate.Reverse }}{{ partial "content-card.html" . }}{{ end }}</div>
+</section>
+{{ end }}
+{{ range first 1 $sets }}
+  {{ partial "collection.html" . }}
+{{ end }}
+<aside class="note shell"><div class="label">About Rangefinder</div>
+  <div><p>“A home for photos, a place to think in writing, and a running log of what I’m paying attention to.”</p>
+  <a class="action" href="/about/">More about me {{ partial "icon.html" "right" }}</a></div>
+</aside>
 {{ end }}

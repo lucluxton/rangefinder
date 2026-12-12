@@ -1,10 +1,14 @@
-baseURL = "https://example.com/"
+baseURL = "https://luxton.xyz/"
 languageCode = "en-us"
 title = "Rangefinder | Photography & Words"
 
 [params]
-  description = "Documenting the quiet moments. Light, shadow, and observation."
-  tagline = "EST. 2026 // ISO 400"
+  description = "Photography, essays, and observations on people, technology, business, and the details worth noticing."
+  tagline = "Photography, essays, and observations."
+
+[imaging]
+  quality = 86
+  resampleFilter = "Lanczos"
 
 [markup]
   [markup.goldmark]

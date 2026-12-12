@@ -1,0 +1,4 @@
+<div class="meta">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+  {{ if eq .Section "posts" }}<span>{{ .ReadingTime }} min read</span>{{ end }}
+</div>

@@ -1,0 +1,7 @@
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+{{ if eq . "sun" }}<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+{{ else if eq . "moon" }}<path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/>
+{{ else if eq . "expand" }}<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+{{ else if eq . "link" }}<path d="M10 14l4-4m-7 2-2 2a4 4 0 0 0 6 6l3-3m-4-10 3-3a4.25 4.25 0 0 1 6 6l-2 2"/>
+{{ else }}<path transform="rotate({{ if eq . "left" }}180{{ else if eq . "down" }}90{{ else if eq . "up" }}-90{{ else if eq . "out" }}-45{{ else }}0{{ end }} 12 12)" d="M3 12h18m-7-7 7 7-7 7"/>
+{{ end }}</svg>

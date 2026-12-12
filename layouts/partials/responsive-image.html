@@ -1,0 +1,45 @@
+{{- $src := .src -}}
+{{- $alt := .alt | default "" -}}
+{{- $class := .class | default "" -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $sizes := .sizes | default "100vw" -}}
+{{- $image := resources.Get $src -}}
+{{- if $image -}}
+  {{- $widths := slice 320 640 960 1440 2000 2600 -}}
+  {{- $jpegSrcset := "" -}}
+  {{- $webpSrcset := "" -}}
+  {{- range $widths -}}
+    {{- if le . $image.Width -}}
+      {{- $jpeg := $image.Resize (printf "%dx jpg q88" .) -}}
+      {{- $webp := $image.Resize (printf "%dx webp q82" .) -}}
+      {{- $jpegEntry := printf "%s %dw" $jpeg.RelPermalink . -}}
+      {{- $webpEntry := printf "%s %dw" $webp.RelPermalink . -}}
+      {{- if $jpegSrcset -}}
+        {{- $jpegSrcset = printf "%s, %s" $jpegSrcset $jpegEntry -}}
+        {{- $webpSrcset = printf "%s, %s" $webpSrcset $webpEntry -}}
+      {{- else -}}
+        {{- $jpegSrcset = $jpegEntry -}}
+        {{- $webpSrcset = $webpEntry -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $fallback := $image -}}
+  {{- if gt $image.Width 1440 -}}
+    {{- $fallback = $image.Resize "1440x jpg q88" -}}
+  {{- end -}}
+  <picture>
+    {{- with $webpSrcset }}<source type="image/webp" srcset="{{ . }}" sizes="{{ $sizes }}">{{ end -}}
+    <img
+      src="{{ $fallback.RelPermalink }}"
+      {{- with $jpegSrcset }} srcset="{{ . }}" sizes="{{ $sizes }}"{{ end }}
+      alt="{{ $alt }}"
+      width="{{ $image.Width }}"
+      height="{{ $image.Height }}"
+      class="{{ $class }}"
+      loading="{{ $loading }}"
+      decoding="async"
+      {{- with .fetchpriority }} fetchpriority="{{ . }}"{{ end }}>
+  </picture>
+{{- else -}}
+  <img src="{{ $src }}" alt="{{ $alt }}" class="{{ $class }}" loading="{{ $loading }}" decoding="async">
+{{- end -}}

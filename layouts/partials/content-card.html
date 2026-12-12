@@ -1,0 +1,15 @@
+{{ $kind := .Params.content_type | default "photo-story" }}
+{{ $asset := .Params.cover_asset | default .Params.cover_image }}
+<article class="entry {{ if or (eq $kind "essay") (not $asset) }}essay{{ end }}">
+  <a href="{{ .RelPermalink }}">
+    {{ if and $asset (ne $kind "essay") }}
+      {{ partial "responsive-image.html" (dict "src" $asset "alt" (.Params.cover_alt | default .Title) "sizes" "(max-width: 660px) 92vw, 45vw") }}
+    {{ end }}
+    <div>
+      <div class="type">{{ humanize $kind }}</div>
+      <h2>{{ .Title }}</h2>
+      {{ with .Params.excerpt }}<p>{{ . }}</p>{{ end }}
+      {{ partial "byline.html" . }}
+    </div>
+  </a>
+</article>

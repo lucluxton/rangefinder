@@ -1,0 +1,7 @@
+{{ $image := resources.Get .asset }}
+{{ $full := .asset }}
+{{ if $image }}{{ $full = ($image.Fit "2600x2600 jpg q88").RelPermalink }}{{ end }}
+<a class="expand" href="{{ $full }}" data-lightbox-trigger data-lightbox-src="{{ $full }}" data-lightbox-alt="{{ .alt }}" data-lightbox-caption="{{ .caption | default .alt }}" aria-label="Enlarge photograph: {{ .alt }}">
+  {{ partial "responsive-image.html" (dict "src" .asset "alt" .alt "loading" .loading "sizes" .sizes "fetchpriority" .priority) }}
+  <span>{{ partial "icon.html" "expand" }}</span>
+</a>

@@ -1,39 +1,32 @@
 ---
-title: "Winter Light"
+title: "Recent Frames"
+slug: "recent-frames"
+aliases: ["/portfolios/winter-light/"]
 date: 2026-02-22
-excerpt: "Mountains, cities, and stars in the cold months."
-cover_image: "https://images.unsplash.com/photo-1771600093943-0a5370e845f5?q=80&w=2000&auto=format&fit=crop"
+excerpt: "Reflections, silhouettes, structures, heat, and night."
+featured: true
+cover_asset: "images/L1003672.jpg"
+cover_alt: "A photographer reflected in a curved mirrored facade"
 draft: false
+gallery:
+  - asset: "images/L1003672.jpg"
+    caption: "Self-portrait in reflection"
+    alt: "A photographer reflected in a curved mirrored facade"
+  - asset: "images/L1003603.jpg"
+    caption: "Across the water"
+    alt: "A silhouetted person looking across a waterfront"
+  - asset: "images/L1003479.jpg"
+    caption: "The gallery staircase"
+    alt: "A curving wooden gallery structure beneath a glass and steel roof"
+  - asset: "images/L1003684.jpg"
+    caption: "At the desert’s edge"
+    alt: "Visitors standing at the edge of a desert"
+  - asset: "images/L1004469.jpg"
+    caption: "Looking up through the palms"
+    alt: "Palm trees against a bright blue sky"
+  - asset: "images/L1003880-2.jpg"
+    caption: "Arcs of light"
+    alt: "Two performers creating arcs of sparks at night"
 ---
 
-A collection from winter travels -- cold air, sharp light, and the way snow simplifies everything it touches.
-
-## Cities in Snow
-
-The first snowfall turns any city into something quieter. Familiar streets become unfamiliar. Sound dampens. People move differently.
-
-![Ornate building corner on a snowy city street](https://images.unsplash.com/photo-1771600093943-0a5370e845f5?q=80&w=2000&auto=format&fit=crop)
-
-![Green sign pointing to Las Palmas with palm trees](https://images.unsplash.com/photo-1771673023573-826a5d3546e5?q=80&w=2000&auto=format&fit=crop)
-
-## Water and Light
-
-Even in winter, there are pockets of warmth -- canal reflections, golden hour stretched long by the low sun.
-
-![A boat travels on a canal in front of buildings](https://images.unsplash.com/photo-1770037367722-5444567fcb52?q=80&w=2000&auto=format&fit=crop)
-
-## Mountains
-
-The mountains in winter are a study in contrast. Hard rock against soft snow. Warm sunset light against cold blue shadow.
-
-![Sunrise over a snow covered mountain range](https://images.unsplash.com/photo-1771140769180-9982d19dc0c7?q=80&w=2000&auto=format&fit=crop)
-
-![Snow capped mountains bathed in soft sunset light](https://images.unsplash.com/photo-1768834582204-3430797f89be?q=80&w=2000&auto=format&fit=crop)
-
-## After Dark
-
-The best winter nights are the clear ones. No clouds, no light pollution, just the Milky Way stretched across a frozen sky.
-
-![A vast starry night sky with the Milky Way visible](https://images.unsplash.com/photo-1771250824234-fc8248313204?q=80&w=2000&auto=format&fit=crop)
-
-![Jagged islands covered in lush green vegetation in the ocean](https://images.unsplash.com/photo-1771533679967-1b6f3a10be02?q=80&w=2000&auto=format&fit=crop)
+A sequence about looking: at ourselves, at strangers, at structures, and at the moments that only appear when the light changes.

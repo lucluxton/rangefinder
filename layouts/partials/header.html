@@ -1,15 +1,10 @@
-<div class="top-strip"></div>
-
-<header class="site-header">
-  <div class="header-inner">
-    <a href="/" class="logo">
-      <span class="red-dot"></span>
-      Rangefinder
-    </a>
-    <nav>
-      <a href="/posts/" {{ if eq .Section "posts" }}class="active"{{ end }}>Journal</a>
-      <a href="/portfolios/" {{ if eq .Section "portfolios" }}class="active"{{ end }}>Portfolios</a>
-      <a href="/about/" {{ if eq .Title "About" }}class="active"{{ end }}>About</a>
-    </nav>
-  </div>
+<header class="site-header shell" id="top">
+  <a href="/" class="logo" aria-label="Rangefinder home"><span class="red-dot"></span>Rangefinder</a>
+  <nav aria-label="Primary navigation">
+    {{ range slice "Journal" "Portfolios" "About" }}
+    {{ $section := cond (eq . "Journal") "posts" (lower .) }}
+    <a href="/{{ $section }}/" {{ if or (eq $.Section $section) (eq $.RelPermalink (printf "/%s/" $section)) }}aria-current="{{ if and $.IsPage (ne $section "about") }}location{{ else }}page{{ end }}"{{ end }}>{{ . }}</a>
+    {{ end }}
+  </nav>
+  <button id="theme" hidden aria-label="Switch to light theme">{{ partial "icon.html" "sun" }}{{ partial "icon.html" "moon" }}</button>
 </header>

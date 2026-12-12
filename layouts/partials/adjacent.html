@@ -1,0 +1,8 @@
+{{ $direction := .direction }}
+{{ with .page }}
+<a href="{{ .RelPermalink }}">
+  {{ if .Params.cover_asset }}{{ partial "responsive-image.html" (dict "src" .Params.cover_asset "alt" .Params.cover_alt "sizes" "130px") }}{{ end }}
+  <div><div class="type">{{ $direction }} entry</div><h2>{{ .Title }}</h2></div>
+  {{ partial "icon.html" "right" }}
+</a>
+{{ end }}

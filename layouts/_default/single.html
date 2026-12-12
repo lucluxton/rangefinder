@@ -1,63 +1,48 @@
 {{ define "main" }}
-
-<div class="post-header">
-  <a href="/" class="back-link">&larr; Back to Journal</a>
-  <h1>{{ .Title }}</h1>
-  <div class="post-meta">
-    {{ .Date.Format "January 2, 2006" }}
-    {{ with .Params.exif }}
-     &mdash; {{ .focal_length }} / {{ .aperture }} / {{ .shutter_speed }}
+{{ $cover := .Params.cover_asset | default .Params.cover_image }}
+{{ $kind := .Params.content_type | default "photo-story" }}
+<article class="story shell">
+  <header class="story-head {{ if not $cover }}no-photo{{ end }}">
+    <div>
+      <a class="action back" href="/posts/">{{ partial "icon.html" "left" }} Journal</a>
+      <div class="label">{{ humanize $kind }}</div>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.excerpt }}<p class="dek">{{ . }}</p>{{ end }}
+      {{ partial "byline.html" . }}
+      <div class="tools">
+        <a href="#article-body" class="action underline">Read the {{ if eq $kind "essay" }}essay{{ else }}story{{ end }} {{ partial "icon.html" "down" }}</a>
+        <button class="copy action" hidden>{{ partial "icon.html" "link" }} <span aria-live="polite">Copy link</span></button>
+      </div>
+    </div>
+    {{ with $cover }}
+    <figure>
+      {{ partial "frame.html" (dict "asset" . "alt" ($.Params.cover_alt | default $.Title) "sizes" "(max-width: 820px) 94vw, 52vw") }}
+      {{ range where site.RegularPages "Section" "portfolios" }}{{ $set := . }}
+        {{ range $i, $frame := .Params.gallery }}{{ if eq .asset $cover }}
+          <figcaption><a class="action" href="{{ $set.RelPermalink }}#frame-{{ add $i 1 }}">From {{ $set.Title }} · Frame {{ printf "%02d" (add $i 1) }} {{ partial "icon.html" "out" }}</a></figcaption>
+        {{ end }}{{ end }}
+      {{ end }}
+    </figure>
     {{ end }}
+  </header>
+  <div class="reading" id="article-body" tabindex="-1">
+    <aside>
+      {{ with .Params.exif }}
+      <div class="label">Field notes</div>
+      <dl>{{ with .focal_length }}<dt>Focal length</dt><dd>{{ . }}</dd>{{ end }}
+        {{ with .aperture }}<dt>Aperture</dt><dd>{{ . }}</dd>{{ end }}
+        {{ with .shutter_speed }}<dt>Shutter</dt><dd>{{ . }}</dd>{{ end }}</dl>
+      {{ end }}
+      {{ if and (gt .WordCount 600) (findRE "<li>" .TableOfContents) }}
+      <details><summary>In this article</summary>{{ .TableOfContents }}</details>
+      {{ end }}
+    </aside>
+    <div class="prose">{{ .Content }}<span class="red-dot"></span></div>
   </div>
-</div>
-
-{{ with .Params.cover_image }}
-<div class="post-hero-image">
-  <img src="{{ . }}" alt="{{ $.Title }}" id="heroImage" style="cursor: pointer;" onclick="openLightbox(this.src)">
-</div>
-{{ end }}
-
-<div class="post-content">
-  {{ .Content }}
-</div>
-
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox">
-  <button class="close-lightbox" onclick="closeLightbox()">Close [X]</button>
-  <img src="" alt="" id="lightboxImg">
-</div>
-
-{{ end }}
-
-{{ define "scripts" }}
-<script>
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-
-  function openLightbox(src) {
-    lightboxImg.src = src;
-    lightbox.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove('active');
-    document.body.style.overflow = 'auto';
-    setTimeout(() => { lightboxImg.src = ''; }, 300);
-  }
-
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
-  });
-
-  // Make all images in post content clickable for lightbox
-  document.querySelectorAll('.post-content img').forEach(img => {
-    img.style.cursor = 'pointer';
-    img.addEventListener('click', () => openLightbox(img.src));
-  });
-</script>
+  {{ if or .PrevInSection .NextInSection }}
+  <nav class="more" aria-label="More journal entries">
+    {{ with .PrevInSection }}{{ partial "adjacent.html" (dict "page" . "direction" "Previous") }}{{ end }}
+    {{ with .NextInSection }}{{ partial "adjacent.html" (dict "page" . "direction" "Next") }}{{ end }}
+  </nav>{{ end }}
+</article>
 {{ end }}

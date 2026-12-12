@@ -2,7 +2,10 @@
 title: "Architectural Brutalism"
 date: 2026-02-10
 excerpt: "Finding the soft curves hidden in rigid concrete forms."
-cover_image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2000&auto=format&fit=crop"
+content_type: "photo-story"
+featured: false
+cover_asset: "images/L1003479.jpg"
+cover_alt: "A curving wooden gallery structure beneath a glass and steel roof"
 draft: false
 exif:
   focal_length: "50mm"

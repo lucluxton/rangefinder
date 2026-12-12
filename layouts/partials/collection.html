@@ -1,0 +1,16 @@
+<section class="collection shell">
+  <div>
+    <div class="label">Portfolio{{ with .Params.gallery }} · {{ len . }} frames{{ end }}</div>
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p>{{ .Params.excerpt }}</p>
+    <a class="action underline" href="{{ .RelPermalink }}">View portfolio {{ partial "icon.html" "right" }}</a>
+  </div>
+  {{ with .Params.gallery }}
+  <div class="diptych">
+    {{ range $i, $frame := . }}
+    {{ if or (and (ge (len $.Params.gallery) 5) (or (eq $i 3) (eq $i 4))) (and (lt (len $.Params.gallery) 5) (lt $i 2)) }}
+    <a href="{{ $.RelPermalink }}#frame-{{ add $i 1 }}">{{ partial "responsive-image.html" (dict "src" .asset "alt" .alt "sizes" "(max-width: 700px) 48vw, 33vw") }}</a>
+    {{ end }}{{ end }}
+  </div>
+  {{ end }}
+</section>

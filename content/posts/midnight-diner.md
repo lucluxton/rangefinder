@@ -2,7 +2,10 @@
 title: "Midnight Diner"
 date: 2026-02-05
 excerpt: "Neon reflections and steam. The city never actually sleeps."
-cover_image: "https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=2000&auto=format&fit=crop"
+content_type: "photo-story"
+featured: false
+cover_asset: "images/L1003880-2.jpg"
+cover_alt: "Two performers creating arcs of sparks at night"
 draft: false
 exif:
   focal_length: "28mm"

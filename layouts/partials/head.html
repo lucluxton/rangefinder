@@ -1,10 +1,27 @@
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | Rangefinder{{ end }}</title>
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F0F0F'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ED1C24'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#0F0F0F">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ $title := cond .IsHome .Site.Title (printf "%s | Rangefinder" .Title) }}
+{{ $description := .Description | default .Params.excerpt | default .Site.Params.description }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:type" content="{{ if and .IsPage (eq .Section "posts") }}article{{ else }}website{{ end }}">
+<meta name="theme-color" content="#111110">
+{{ if not (in site.BaseURL "://example.com") }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" title="Rangefinder Journal" href="{{ "posts/index.xml" | absURL }}">
+  {{ $asset := .Params.cover_asset | default "images/L1003672.jpg" }}
+  {{ with resources.Get $asset }}
+    <meta property="og:image" content="{{ (.Fit "1600x1600 jpg q86").Permalink }}">
+    <meta property="og:image:alt" content="{{ $.Params.cover_alt | default "Luc photographing his reflection in a curved mirror" }}">
+    <meta name="twitter:card" content="summary_large_image">
+  {{ end }}
+{{ end }}
+<link rel="icon" href="/dot.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { if (localStorage.getItem('rangefinder-theme') === 'light') document.documentElement.dataset.theme='light' } catch {}</script>
+<link rel="stylesheet" href="/css/rangefinder.css">
+<script src="/js/reader.js" defer></script>
+<script src="/js/gallery.js" defer></script>

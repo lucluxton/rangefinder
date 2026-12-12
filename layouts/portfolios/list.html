@@ -1,25 +1,9 @@
 {{ define "main" }}
-
-<div class="post-header">
-  <h1>{{ .Title }}</h1>
-</div>
-
-<section class="gallery-grid">
-  {{ range .Pages }}
-  <a href="{{ .RelPermalink }}" class="photo-entry">
-    <div class="img-container">
-      {{ with .Params.cover_image }}
-      <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
-      {{ end }}
-    </div>
-    <div class="entry-details">
-      <div>
-        <h2 class="entry-title">{{ .Title }}</h2>
-        <p class="entry-excerpt">{{ .Params.excerpt }}</p>
-      </div>
-    </div>
-  </a>
-  {{ end }}
-</section>
-
+<header class="mast shell"><h1>{{ .Title }}</h1></header>
+{{ range .Pages.ByDate.Reverse }}
+<a class="collection-cover shell" href="{{ .RelPermalink }}">
+{{ partial "responsive-image.html" (dict "src" .Params.cover_asset "alt" .Params.cover_alt "sizes" "90vw") }}
+<div class="heading"><h2>{{ .Title }}</h2><span class="action">{{ len .Params.gallery }} photographs {{ partial "icon.html" "right" }}</span></div>
+</a>
+{{ end }}
 {{ end }}

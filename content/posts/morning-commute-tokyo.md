@@ -2,7 +2,10 @@
 title: "Morning Commute, Tokyo"
 date: 2026-02-15
 excerpt: "Thoughts on the isolation of crowded spaces."
-cover_image: "https://images.unsplash.com/photo-1493606371202-6275828f90f3?q=80&w=2000&auto=format&fit=crop"
+content_type: "photo-story"
+featured: false
+cover_asset: "images/L1003603.jpg"
+cover_alt: "A silhouetted person looking across a waterfront"
 draft: false
 exif:
   focal_length: "35mm"

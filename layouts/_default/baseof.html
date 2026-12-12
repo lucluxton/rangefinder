@@ -3,15 +3,19 @@
 <head>
   {{ partial "head.html" . }}
 </head>
-<body>
+<body class="{{ if .IsHome }}page-home{{ else }}page-{{ .Section | default "standard" }}{{ end }}">
+
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 {{ partial "header.html" . }}
 
-<main>
+<main id="main-content">
   {{ block "main" . }}{{ end }}
 </main>
 
 {{ partial "footer.html" . }}
+
+{{ partial "lightbox.html" . }}
 
 {{ block "scripts" . }}{{ end }}
 

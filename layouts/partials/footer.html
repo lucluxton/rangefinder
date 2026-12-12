@@ -1,11 +1,5 @@
-<footer>
-  <div class="footer-inner">
-    <span class="red-dot footer-dot"></span>
-    <nav class="footer-nav">
-      <a href="/posts/">Journal</a>
-      <a href="/portfolios/">Portfolios</a>
-      <a href="/about/">About</a>
-    </nav>
-    <p>&copy; {{ now.Year }} Rangefinder. All exposures reserved.</p>
-  </div>
+<footer class="site-footer shell">
+  <a href="/" class="logo"><span class="red-dot"></span>Rangefinder</a>
+  <small>© {{ now.Year }} Rangefinder</small>
+  <a class="action" href="#top">Back to top {{ partial "icon.html" "up" }}</a>
 </footer>
