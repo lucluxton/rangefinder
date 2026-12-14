@@ -4,8 +4,10 @@
 <section class="hero shell">
   <div class="intro">
     <div class="label">A personal journal</div>
-    <h1>Photography<br>&amp; <em>field notes.</em></h1>
-    <p>I’m Luc. This is where I share my street and travel photography, along with notes on technology, sales, and what I’m learning.</p>
+    <h1>Photography<br>&amp; <em>a few other things.</em></h1>
+    <p>Hey, I’m Luc 👋</p>
+    <p>I spend a fair amount of my time thinking about technology, business and sales, and probably an unreasonable amount of time thinking about photography.</p>
+    <p>This is where I share a bit of all of it.</p>
     {{ if $posts }}<a class="action underline" href="#latest">Explore the journal {{ partial "icon.html" "down" }}</a>{{ end }}
   </div>
   {{ range first 1 $sets }}
@@ -37,7 +39,8 @@
   {{ partial "collection.html" . }}
 {{ end }}
 <aside class="note shell"><div class="label">About Rangefinder</div>
-  <div><p>“A home for photos, a place to think in writing, and a running log of what I’m paying attention to.”</p>
+  <div><p>I’ve always liked the idea of having my own little corner of the internet. Somewhere I can share photos, write about things I find interesting and occasionally change my mind about something I’ve previously written.</p>
+  <p>This is that corner.</p>
   <a class="action" href="/about/">More about me {{ partial "icon.html" "right" }}</a></div>
 </aside>
 {{ end }}

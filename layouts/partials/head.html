@@ -14,7 +14,7 @@
   {{ $asset := .Params.cover_asset | default "images/L1003672.jpg" }}
   {{ with resources.Get $asset }}
     <meta property="og:image" content="{{ (.Fit "1600x1600 jpg q86").Permalink }}">
-    <meta property="og:image:alt" content="{{ $.Params.cover_alt | default "Luc photographing his reflection in a curved mirror" }}">
+    <meta property="og:image:alt" content="{{ $.Params.cover_alt | default "Luc photographing his reflection in a curved mirror at Dubai Mall" }}">
     <meta name="twitter:card" content="summary_large_image">
   {{ end }}
 {{ end }}

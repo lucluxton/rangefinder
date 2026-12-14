@@ -3,7 +3,7 @@
   <header class="set-heading">
     <div><a class="back action" href="/portfolios/">{{ partial "icon.html" "left" }} Portfolios</a><h1>{{ .Title }}</h1>
     <div class="meta"><time>{{ .Date.Format "January 2006" }}</time><span>{{ len .Params.gallery }} frames</span></div></div>
-    {{ .Content }}
+    <div class="set-copy">{{ .Content }}</div>
   </header>
   {{ with .Params.gallery }}
   <div class="portfolio-gallery frames">
@@ -12,9 +12,13 @@
     <figure id="frame-{{ add $i 1 }}" class="{{ if and $photo (lt $photo.Width $photo.Height) }}portrait{{ end }}">
       {{ partial "frame.html" (dict "asset" .asset "alt" .alt "caption" .caption "sizes" "(max-width: 760px) 94vw, 74vw") }}
       <figcaption>
-        <span><b>{{ printf "%02d" (add $i 1) }}</b> {{ .caption | default .alt }}</span>
-        {{ range where (where site.RegularPages "Section" "posts") "Params.cover_asset" .asset }}
+        <div class="frame-copy"><span><b>{{ printf "%02d" (add $i 1) }}</b> {{ .caption | default .alt }}</span>
+          {{ with .note }}<p>{{ . }}</p>{{ end }}
+        </div>
+        {{ range where site.RegularPages "Section" "posts" }}
+          {{ if or (eq .Params.cover_asset $frame.asset) (eq .Params.companion_asset $frame.asset) }}
           <a class="action" href="{{ .RelPermalink }}">{{ .Title }} {{ partial "icon.html" "out" }}</a>
+          {{ end }}
         {{ end }}
       </figcaption>
     </figure>

@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ $cover := .Params.cover_asset | default .Params.cover_image }}
 {{ $kind := .Params.content_type | default "photo-story" }}
-<article class="story shell">
+<article class="story shell{{ if .Params.companion_asset }} portfolio-gallery{{ end }}">
   <header class="story-head {{ if not $cover }}no-photo{{ end }}">
     <div>
       <a class="action back" href="/posts/">{{ partial "icon.html" "left" }} Journal</a>
@@ -28,7 +28,7 @@
   <div class="reading" id="article-body" tabindex="-1">
     <aside>
       {{ with .Params.exif }}
-      <div class="label">Field notes</div>
+      <div class="label">{{ if $.Params.companion_asset }}Cover photo{{ else }}Field notes{{ end }}</div>
       <dl>{{ with .focal_length }}<dt>Focal length</dt><dd>{{ . }}</dd>{{ end }}
         {{ with .aperture }}<dt>Aperture</dt><dd>{{ . }}</dd>{{ end }}
         {{ with .shutter_speed }}<dt>Shutter</dt><dd>{{ . }}</dd>{{ end }}</dl>

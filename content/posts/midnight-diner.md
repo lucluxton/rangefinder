@@ -1,24 +1,31 @@
 ---
-title: "Midnight Diner"
+title: "A Day in the Dubai Desert"
+slug: "a-day-in-the-dubai-desert"
+aliases: ["/posts/midnight-diner/"]
 date: 2026-02-05
-excerpt: "Neon reflections and steam. The city never actually sleeps."
+excerpt: "I took both of these photos on the same day, with the same camera and the same 28mm lens."
 content_type: "photo-story"
 featured: false
 cover_asset: "images/L1003880-2.jpg"
-cover_alt: "Two performers creating arcs of sparks at night"
+cover_alt: "Two performers tracing arcs of sparks on a dune in the Dubai desert at night"
+companion_asset: "images/L1003684.jpg"
 draft: false
 exif:
   focal_length: "28mm"
-  aperture: "f/1.4"
-  shutter_speed: "1/60s"
+  aperture: "f/2.8"
+  shutter_speed: "1/4s"
 ---
 
-At 28mm and f/1.4, you're letting in as much light and context as the lens allows. It's the night photographer's compromise -- wide enough to capture the scene, fast enough to freeze it without a tripod.
+If you’d asked me what a photo of the Dubai desert would look like, I’d have been reasonably confident there’d be a fair amount of sand in it.
 
-The diner sat on a corner I'd walked past a hundred times in daylight without noticing. At midnight, it transformed. The neon turned wet pavement into a canvas of reflected color -- reds bleeding into blues, fractured by the ripples of passing taxis.
+Here’s the one I took earlier that day.
 
-Inside, the counter held four people who clearly didn't know each other but shared the unspoken bond of the late-night meal. Steam rose from bowls and mugs, catching the overhead fluorescent in a way that softened everything.
+{{< companion >}}
 
-> There are places that only exist at certain hours. The midnight diner is one of them -- not the physical space, but the version of it that appears when the rest of the city goes quiet.
+I quite like that I’ve managed to get a group of tourists, a railing and a row of ATVs into a photo of the desert. You can see a bit of the desert as well.
 
-I shot through the window, letting the glass add its own layer of imperfection to the image. The slight reflection of the street overlaid onto the interior created a double exposure that no amount of post-processing could replicate. 1/60th of a second. Just enough to hold it all together.
+The one at the top of the page was taken later that evening. There are two people in it. The one at the top of the dune is fairly easy to spot. Have a look a little further down the slope.
+
+I shot the daytime photo at 1/160th of a second and the performers at 1/4 of a second. That gave the sparks enough time to draw those arcs across the frame.
+
+What I find interesting is that you can actually see the shape of the dune better in the one I took in the dark.

@@ -52,7 +52,7 @@ picture,img{display:block;width:100%;height:auto}
 .action.underline{border-bottom:1px solid var(--muted);gap:24px}
 .underline svg,.heading svg,.back svg{color:var(--accent)}
 .action:hover{border-color:currentColor}
-.type,.label,.meta,.count,.slide figcaption,.story-head figcaption a,.frames figcaption>span{font:11px/1.55 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.type,.label,.meta,.count,.slide figcaption,.story-head figcaption a,.frame-copy>span{font:11px/1.55 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .label,.type{letter-spacing:.14em}
 .label::before{content:"";width:25px;height:2px;background:var(--red);margin-right:13px}
 .meta{gap:11px;flex-wrap:wrap;letter-spacing:.04em}
@@ -61,6 +61,12 @@ picture,img{display:block;width:100%;height:auto}
 .hero,.story-head{padding-block:clamp(46px,5vw,86px) clamp(52px,5.5vw,94px)}
 .hero h1{font-size:clamp(3rem,6.05vw,5.9rem);line-height:.98;margin:32px 0 22px;letter-spacing:-.055em}
 .hero h1 em{font-weight:400}
+.intro p+p,.set-copy p+p{margin-top:.8em}
+.frame-copy{flex:1 1 17rem}
+.frame-copy p{margin-top:.5rem;max-width:50ch;font-size:1rem}
+.page-portfolios .mast{flex-wrap:wrap}
+.page-portfolios .mast p{max-width:36ch}
+.story .prose>p{margin-bottom:1.15em}
 .intro{padding-bottom:3%}
 .intro p,.collection p,.set-heading p,.dek{font-size:clamp(1rem,1.28vw,1.24rem);line-height:1.65;letter-spacing:-.018em;max-width:36ch}
 .intro .action,.collection .action,.tools{margin-top:28px}
@@ -96,7 +102,7 @@ picture,img{display:block;width:100%;height:auto}
 .diptych{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .diptych a:last-child{margin-top:20%}
 .note{align-items:start}
-.note p{font:clamp(2rem,3.4vw,3.4rem)/1.13 var(--display);color:var(--ink);letter-spacing:-.035em;margin-bottom:22px}
+.note p{font:clamp(1.8rem,2.65vw,2.7rem)/1.18 var(--display);color:var(--ink);letter-spacing:-.035em;margin-bottom:22px}
 .mast{padding:var(--space) 0 40px}
 .archive .entry{border-bottom:1px solid var(--hair);padding:40px 0}
 .archive .entry:not(.essay) a{grid-template-columns:31% auto}
@@ -110,7 +116,7 @@ picture,img{display:block;width:100%;height:auto}
 .frames{display:grid;grid-template-columns:1.28fr 1fr;align-items:center;gap:var(--space) 6%;padding-top:60px}
 .frames figure:first-child,.frames figure:nth-child(4){grid-column:1/-1;width:85%;margin:auto}
 .frames figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;margin-top:14px}
-.frames figcaption>span{letter-spacing:0;text-transform:none;font-size:12px}
+.frame-copy>span{letter-spacing:0;text-transform:none;font-size:12px}
 .frames figcaption b{margin-right:10px;color:var(--accent)}
 .frames .action{font-size:13px}
 .frames img{max-height:80vh;object-fit:contain}
@@ -223,7 +229,7 @@ body.lightbox-open{overflow:hidden}
   .site-footer{flex-wrap:wrap;gap:20px}
   .site-footer small{order:3;flex-basis:100%}
   .hero h1{font-size:clamp(2.8rem,13.5vw,4.3rem)}
-  .hero h1 em{white-space:nowrap}
+  .hero h1 em{white-space:normal}
   .story-head h1{font-size:clamp(2.6rem,11.5vw,4rem)}
   .intro p{font-size:15px}
   .intro .action{margin-top:12px}

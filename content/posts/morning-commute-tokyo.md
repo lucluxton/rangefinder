@@ -1,22 +1,26 @@
 ---
-title: "Morning Commute, Tokyo"
+title: "Across the Water, Dubai"
+slug: "across-the-water-dubai"
+aliases: ["/posts/morning-commute-tokyo/"]
 date: 2026-02-15
-excerpt: "Thoughts on the isolation of crowded spaces."
+excerpt: "I quite like how little you need to see of someone for them to become the most interesting part of a photo."
 content_type: "photo-story"
 featured: false
 cover_asset: "images/L1003603.jpg"
-cover_alt: "A silhouetted person looking across a waterfront"
+cover_alt: "A man silhouetted against the water in Dubai, leaning on a railing beneath a shaded roof"
 draft: false
 exif:
-  focal_length: "35mm"
-  aperture: "f/2.0"
-  shutter_speed: "1/250s"
+  focal_length: "28mm"
+  aperture: "f/8"
+  shutter_speed: "1/200s"
 ---
 
-There's a particular kind of loneliness that only exists in a crowd. The morning commute in Tokyo is a masterclass in this paradox -- hundreds of bodies compressed into a single train car, each one occupying a carefully maintained bubble of private space.
+I took this photo in Dubai.
 
-I stood near the doors with my M6 pressed against my chest, waiting. The light filtering through the scratched windows had that quality you can't manufacture -- a soft, diffused warmth that contradicted the clinical efficiency of the station.
+There’s a fair amount going on across the water. There are boats, a row of buildings and a rather large arch that’s pretty hard to miss.
 
-> The best photographs are the ones where the subject doesn't know they're being seen. Not in a predatory way, but in the way a city reveals itself when it's not performing.
+The part of the photo I keep coming back to is the guy leaning on the railing.
 
-What struck me most was the hands. Everyone's hands told a different story -- clutching bags, scrolling phones, gripping overhead rails with a weariness that spoke of routine. The shutter clicked once at 1/250th and froze a moment that, for everyone else on that train, had already been forgotten.
+You can’t see his face. You can barely make out what he’s wearing. But cover him up with your thumb for a second and have another look at the photo.
+
+It’s considerably less interesting, isn’t it?

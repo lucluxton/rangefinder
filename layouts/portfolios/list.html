@@ -1,5 +1,5 @@
 {{ define "main" }}
-<header class="mast shell"><h1>{{ .Title }}</h1></header>
+<header class="mast shell"><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</header>
 {{ range .Pages.ByDate.Reverse }}
 <a class="collection-cover shell" href="{{ .RelPermalink }}">
 {{ partial "responsive-image.html" (dict "src" .Params.cover_asset "alt" .Params.cover_alt "sizes" "90vw") }}
